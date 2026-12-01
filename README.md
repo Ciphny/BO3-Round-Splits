@@ -19,10 +19,9 @@ Works on Steam and the BOIII client.
 
 1. Download the DLL from Releases.
 2. Put it in `LiveSplit\Components`.
-3. Unblock it if Windows asks.
-4. Restart LiveSplit.
-5. Edit Layout -> + -> Control -> BO3 Round Splits.
-6. Compare Against -> Real Time.
+3. Restart LiveSplit.
+4. Edit Layout -> + -> Control -> BO3 Round Splits.
+5. Compare Against -> Real Time.
 
 Needs LiveSplit 1.8.37.
 
