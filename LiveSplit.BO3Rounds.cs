@@ -21,7 +21,7 @@ namespace LiveSplit.BO3Rounds
         public string UpdateName { get { return ComponentName; } }
         public string XMLURL { get { return ""; } }
         public string UpdateURL { get { return ""; } }
-        public Version Version { get { return new Version(1, 1, 4); } }
+        public Version Version { get { return new Version(1, 1, 0); } }
         public IComponent Create(LiveSplitState state) { return new Component(state); }
     }
 
@@ -356,9 +356,6 @@ namespace LiveSplit.BO3Rounds
 
             string map = ReadString(mapAddr, 13);
             if (string.IsNullOrEmpty(map)) return;
-
-            // Ignore frontend maps (core_frontend, core_speciali, ...).
-            if (!map.StartsWith("zm_", StringComparison.OrdinalIgnoreCase)) return;
 
             string display = MapDisplayName(map);
             string current = state.Run.CategoryName ?? "";
