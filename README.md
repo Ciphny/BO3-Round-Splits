@@ -44,4 +44,7 @@ csc /target:library /out:LiveSplit.BO3Rounds.dll ^
 
 ## Credits
 
-Round/level-time offsets are from the public T7 zombies autosplitter work.
+- Round / level-time offsets come from oJumpy's T7 zombies autosplitter:
+  https://github.com/oJumpy/BOIII-T7-Zombies-AutoTimers
+- The component / Activate approach was inspired by Huth's T6ZM component for BO2:
+  https://github.com/HuthTV/T6-ZM-LiveSplit-Autosplitter
