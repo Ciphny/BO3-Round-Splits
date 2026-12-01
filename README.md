@@ -31,16 +31,6 @@ Needs LiveSplit 1.8.37.
 Start / split / reset toggles, max round, every 5 / every 10 / every round / none,
 and a grid if you want to pick specific rounds.
 
-## Building
-
-Compile `LiveSplit.BO3Rounds.cs` against your LiveSplit DLLs:
-
-```
-csc /target:library /out:LiveSplit.BO3Rounds.dll ^
-    /reference:LiveSplit.Core.dll /reference:UpdateManager.dll /reference:LiveSplit.View.dll ^
-    /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Xml.dll ^
-    LiveSplit.BO3Rounds.cs
-```
 
 ## Credits
 
