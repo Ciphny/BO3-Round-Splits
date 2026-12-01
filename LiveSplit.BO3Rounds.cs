@@ -21,7 +21,7 @@ namespace LiveSplit.BO3Rounds
         public string UpdateName { get { return ComponentName; } }
         public string XMLURL { get { return ""; } }
         public string UpdateURL { get { return ""; } }
-        public Version Version { get { return new Version(1, 1, 2); } }
+        public Version Version { get { return new Version(1, 1, 3); } }
         public IComponent Create(LiveSplitState state) { return new Component(state); }
     }
 
@@ -237,14 +237,10 @@ namespace LiveSplit.BO3Rounds
             if (settings.AutoStart && !running && sawRoundOne)
                 timer.Start();
 
-            if (settings.AutoSplit && sawRoundOne && lastRound >= 0 && round > lastRound)
+            if (settings.AutoSplit && sawRoundOne && lastRound >= 0
+                && round == lastRound + 1 && settings.Rounds.Contains(round))
             {
-                bool crossed = false;
-                foreach (int r in settings.Rounds)
-                {
-                    if (r > lastRound && r <= round) { crossed = true; break; }
-                }
-                if (crossed) timer.Split();
+                timer.Split();
             }
 
             lastRound = round;
