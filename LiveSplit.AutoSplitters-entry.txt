@@ -1,0 +1,12 @@
+﻿  <AutoSplitter>
+    <Games>
+      <Game>Call of Duty: Black Ops III Zombies</Game>
+    </Games>
+    <URLs>
+      <URL>PUT-YOUR-RELEASE-DLL-URL-HERE</URL>
+    </URLs>
+    <Type>Component</Type>
+    <Description>Start, Split, Reset &amp; Pause (by YOUR NAME)</Description>
+    <Website>PUT-YOUR-REPO-URL-HERE</Website>
+    <ShowInLayoutEditor />
+  </AutoSplitter>
