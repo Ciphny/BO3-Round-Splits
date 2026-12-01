@@ -13,7 +13,7 @@ It reads the round counter out of the game and handles the timer:
 You don't need a splits file. If the run is empty it adds Round 5, 10, 15 ... 255
 on its own.
 
-Works on Steam and the BOIII client.
+Works on Steam and the BOIII community client.
 
 ## Install
 
