@@ -8,7 +8,6 @@ It reads the round counter out of the game and handles the timer:
 - splits on the rounds you pick (every 5 by default)
 - resets when you restart
 - pauses when you open the pause menu
-- puts the map name in the category if the category has "Round" in it
 
 You don't need a splits file. If the run is empty it adds Round 5, 10, 15 ... 255
 on its own.
