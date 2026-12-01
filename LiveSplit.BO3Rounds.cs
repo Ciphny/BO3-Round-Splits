@@ -21,7 +21,7 @@ namespace LiveSplit.BO3Rounds
         public string UpdateName { get { return ComponentName; } }
         public string XMLURL { get { return ""; } }
         public string UpdateURL { get { return ""; } }
-        public Version Version { get { return new Version(1, 1, 1); } }
+        public Version Version { get { return new Version(1, 1, 2); } }
         public IComponent Create(LiveSplitState state) { return new Component(state); }
     }
 
@@ -72,6 +72,7 @@ namespace LiveSplit.BO3Rounds
         private int lastRound = -1;
         private int lastLevelTime = -1;
         private bool wasPaused;
+        private bool sawRoundOne;
         private DateTime nextAttach = DateTime.MinValue;
 
         private SettingsControl settingsControl;
@@ -191,6 +192,9 @@ namespace LiveSplit.BO3Rounds
             int levelTime = ReadInt(timeAddr);
             int pausedFlag = ReadByte(pauseAddr);
 
+            if (round == 1)
+                sawRoundOne = true;
+
             UpdateMapCategory();
             EnsureSplits();
 
@@ -226,13 +230,14 @@ namespace LiveSplit.BO3Rounds
 
                 lastRound = round;
                 lastLevelTime = levelTime;
+                sawRoundOne = false;
                 return;
             }
 
-            if (settings.AutoStart && !running && round >= 1)
+            if (settings.AutoStart && !running && sawRoundOne)
                 timer.Start();
 
-            if (settings.AutoSplit && lastRound >= 0 && round > lastRound)
+            if (settings.AutoSplit && sawRoundOne && lastRound >= 0 && round > lastRound)
             {
                 bool crossed = false;
                 foreach (int r in settings.Rounds)
